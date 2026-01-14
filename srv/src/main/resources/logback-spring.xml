@@ -1,0 +1,40 @@
+<configuration debug="false" scan="false">
+
+    <!-- JSON Console Appender for structured logging -->
+    <appender name="JSONOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="com.sap.hcp.cf.logback.encoder.JsonEncoder" />
+    </appender>
+
+    <!-- Console Appender for human-readable output (for local development) -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%boldMagenta(%date) %highlight(%-5level) %green([%thread]) - %yellow([%logger]) - %blue([%mdc]) - %cyan(%msg%n)</pattern>
+        </encoder>
+    </appender>
+
+    <springProfile name="!cloud">
+        <root level="${LOG_ROOT_LEVEL:-INFO}">
+            <appender-ref ref="${APPENDER:-STDOUT}"/>
+        </root>
+    </springProfile>
+
+    <springProfile name="cloud">
+        <root level="${LOG_ROOT_LEVEL:-INFO}">
+            <appender-ref ref="${APPENDER:-JSONOUT}"/>
+        </root>
+    </springProfile>
+
+    <!-- Loggers for specific packages with appropriate logging levels -->
+    <logger name="com.sap.hcp.cf" level="INFO" />
+
+    <logger name="org.cloudfoundry.security.CloudFoundryContainerTrustManagerFactory" level="WARN"/>
+    <logger name="org.cloudfoundry.security.CloudFoundryContainerTrustManagerFactory$PKIXFactory" level="WARN"/>
+    <logger name="com.sap.cloud.sdk.cloudplatform.connectivity.AbstractHttpClientCache" level="WARN"/>
+    <logger name="org.cloudfoundry.security.CloudFoundryContainerKeyManagerFactory$SunX509" level="WARN"/>
+    <logger name="com.sap.cloud.security.servlet.MDCHelper" level="WARN"/>
+    <logger name="org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter" level="WARN"/>
+    <logger name="com.sap.cloud.security.client.HttpClientFactory" level="WARN"/>
+    <logger name="com.sap.cds.services.impl.environment.DefaultEnvFileUtils" level="WARN"/>
+    <logger name="com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor" level="WARN"/>
+
+</configuration>
